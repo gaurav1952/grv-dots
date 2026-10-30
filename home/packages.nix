@@ -70,8 +70,6 @@
     rofi
     matugen
     wvkbd
-    nil
-    nixd
     vscodium
     dgop
     ddcutil

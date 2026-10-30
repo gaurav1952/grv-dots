@@ -28,6 +28,7 @@
     ./home/rofi.nix
     ./home/scripts.nix
     ./home/niri.nix
+    ./home/lsps.nix
 
   ];
 

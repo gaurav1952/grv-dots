@@ -42,6 +42,7 @@ if status is-interactive
     #NixOS
     alias nixbuild='sudo nixos-rebuild --flake ~/grv-dots#grv'
     alias nixswitch='~/grv-dots/config/scripts/rebuild.sh'
+    alias hmswitch='home-manager switch --flake ~/grv-dots#grv -b backup'
     
 
 
