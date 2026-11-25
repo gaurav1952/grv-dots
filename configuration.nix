@@ -7,7 +7,7 @@
 
 let
   sddmTheme = pkgs.sddm-astronaut.override {
-    embeddedTheme = "pixel_sakura";
+    embeddedTheme = "black_hole";
   };
 in
 {
@@ -33,7 +33,7 @@ in
     powerOnBoot = true;
   };
   time.timeZone = "Asia/Kolkata";
-  i18n.defaultLocale = "en_IN";
+  i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_IN";
     LC_IDENTIFICATION = "en_IN";
@@ -66,7 +66,6 @@ in
 
   services.xserver.enable = true;
 
-  # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm = {
     enable = true;
     # wayland.enable = true;
@@ -163,7 +162,7 @@ in
     # ];
   };
   virtualisation.libvirtd.enable = true;
-  virtualisation.spiceUSBRedirection.enable = true;  # USB passthrough (Optional)
+  virtualisation.spiceUSBRedirection.enable = true; 
 
   programs.dconf.enable = true;
   # Allow unfree packages

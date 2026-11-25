@@ -56,6 +56,7 @@
     tree
     curl
     ghostty
+    kitty
     zoom-us
     quickshell
     ffmpeg
@@ -67,13 +68,15 @@
     grim
     slurp
     brightnessctl
-    rofi
     matugen
     wvkbd
     vscodium
     dgop
     ddcutil
-
+    tree-sitter
+    gnutar
+    rustup
+    protonvpn-gui
 
 
 
