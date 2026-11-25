@@ -1,5 +1,4 @@
 set -g fish_greeting
-
 # set -g autopair_tab false
 if status is-interactive
     #fastfetch
@@ -23,7 +22,7 @@ if status is-interactive
     alias gpp="g++"
     # alias cpy="wl-copy"
     # alias z="zellij"
-    
+
     # alias list exa
     alias  l='eza -al --color=always --group-directories-first --icons' # preferred listing
     alias la='eza -a --color=always --group-directories-first --icons'  # all files and dirs
@@ -40,10 +39,10 @@ if status is-interactive
 
     #Post Morden Distro alias
     #NixOS
-    alias nixbuild='sudo nixos-rebuild --flake ~/grv-dots#grv'
-    alias nixswitch='~/grv-dots/config/scripts/rebuild.sh'
+    alias nixbuild='sudo nixos-rebuild build --flake ~/grv-dots#grv'
+    # alias nixswitch='~/grv-dots/config/scripts/rebuild.sh'
+    alias nixswitch='sudo nixos-rebuild switch --flake ~/grv-dots#grv'
     alias hmswitch='home-manager switch --flake ~/grv-dots#grv -b backup'
-    
 
 
     #------------------------------------
@@ -59,23 +58,21 @@ if status is-interactive
         mkdir -p $argv[1]; and cd $argv[1]
     end
 
-    function fzf_history 
-        set -l cmd (history | fzf --height 40% --reverse | string collect)
+    function fzf_history
+        set -l cmd (history -z | fzf --read0 --height 40% --reverse --scheme=history --query=(commandline) | string collect)
         and commandline -- $cmd
-    end 
+        commandline -f repaint
+    end
     bind \cr fzf_history
 
-    function y
-        set tmp (mktemp -t "yazi-cwd.XXXXXX")
-        command yazi $argv --cwd-file="$tmp"
-        if read -z cwd < "$tmp"; and [ "$cwd" != "$PWD" ]; and test -d "$cwd"
-            builtin cd -- "$cwd"
-        end
-        rm -f -- "$tmp"
-    end
 
     function f
         nautilus $argv &; disown
     end   
+
+    function tmux_session
+      tmux new -s ( pwd | sed 's/.*\///g' )
+    end
+    bind \ct tmux_session
 
 end
