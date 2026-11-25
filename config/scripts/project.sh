@@ -15,4 +15,4 @@ project=$(
 
 project_dir="$PROJECTS/$project"
 
-ghostty -e bash -lc "tmux new-session -A -s '$project' -c '$project_dir'"
+kitty -e bash -lc "tmux new-session -A -s '$project' -c '$project_dir'"

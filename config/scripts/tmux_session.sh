@@ -7,4 +7,4 @@ session=$(
 
 [ -z "$session" ] && exit 0
 
-ghostty -e bash -lc "tmux attach-session -t '$session'"
+kitty -e bash -lc "tmux attach-session -t '$session'"
