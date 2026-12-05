@@ -17,6 +17,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,17 +29,22 @@
     };
 
     vicinae.url = "github:vicinaehq/vicinae";
+
     playit-nixos-module.url = "github:pedorich-n/playit-nixos-module";
 
     mangowm = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       # inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
     };
 
+    luciole = {
+    url = "github:noctalia-dev/luciole";
+      };
 
     # qylock = {
     #   url = "github:Darkkal44/qylock";

@@ -76,7 +76,6 @@
     tree-sitter
     gnutar
     rustup
-    protonvpn-gui
 
 
 

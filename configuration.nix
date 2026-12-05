@@ -1,3 +1,4 @@
+# configuration.nix
 {
   config,
   pkgs,
@@ -13,6 +14,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
+    ./modules/desktop-integration.nix
   ];
 
   # Bootloader.
@@ -98,25 +100,8 @@ in
     #jack.enable = true;
 
   };
-  xdg.portal = {
-    enable = true;
-
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr
-    ];
-  };
-  xdg.portal.wlr.settings = {
-    screencast = {
-      chooser_type = "dmenu";
-      chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu";
-    };
-  };
-
   services.libinput.enable = true;
 
-  services.gvfs.enable = true;
-  services.tumbler.enable = true;
 
 
 
@@ -185,6 +170,7 @@ in
     webp-pixbuf-loader # webp thumbnails in GTK
     gnome-epub-thumbnailer # optional, epub covers
     sddmTheme
+    ntfs3g
 
   ];
 

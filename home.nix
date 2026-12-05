@@ -29,6 +29,7 @@
     ./home/scripts.nix
     ./home/niri.nix
     ./home/lsps.nix
+    ./home/luciole.nix
   ];
 
   home.sessionVariables.NIXOS_OZONE_WL = "1";
