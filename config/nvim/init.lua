@@ -1,4 +1,5 @@
 -- Opening fzf file picker by default
+-- config/nvim/init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
@@ -28,6 +29,7 @@ require("config.lazy")
 require('config.options')
 require('config.keybinds')
 require('config.autocmds')
+require('config.toggle_foating')
 
 local ok, matugen = pcall(require, 'matugen')
 if ok then matugen.setup() end

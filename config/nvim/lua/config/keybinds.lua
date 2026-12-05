@@ -1,4 +1,4 @@
--- vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+--  { desc = "Open parent directory" })
 -- Half page jump with centered cursor
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
@@ -37,7 +37,7 @@ vim.keymap.set("n", "<leader>E", function()
   vim.cmd("Neotree filesystem reveal")
 end, {desc = "Reveal in Neo-tree"})
 
-vim.keymap.set("n", "<leader>tt", function()
-    require("config.terminal").toggle()
-end, { desc = "Toggle floating terminal" })
+-- vim.keymap.set("n", "<leader>tt", function()
+--     require("config.terminal").toggle()
+-- end, { desc = "Toggle floating terminal" })
 
