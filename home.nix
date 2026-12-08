@@ -13,6 +13,12 @@
 
   programs.pywal.enable = true;
 
+  services.kdeconnect = {
+      enable = true;
+      indicator = true;
+
+    };
+
   imports = [
     ./home/fish.nix
     ./home/packages.nix

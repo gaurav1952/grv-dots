@@ -6,15 +6,11 @@
   ...
 }:
 
-let
-  sddmTheme = pkgs.sddm-astronaut.override {
-    embeddedTheme = "black_hole";
-  };
-in
 {
   imports = [
     ./hardware-configuration.nix
     ./modules/desktop-integration.nix
+    ./modules/desktop-enviroment.nix
   ];
 
   # Bootloader.
@@ -66,17 +62,8 @@ in
     };
   };
 
-  services.xserver.enable = true;
 
-  services.displayManager.sddm = {
-    enable = true;
-    # wayland.enable = true;
-    package = pkgs.kdePackages.sddm;
-    theme = "sddm-astronaut-theme";
-    extraPackages = with pkgs; [ sddm-astronaut];
-  };
   # services.desktopManager.plasma6.enable = false;
-  services.desktopManager.cosmic.enable = true;
 
 
   # Configure keymap in X11
@@ -169,7 +156,6 @@ in
     nautilus
     webp-pixbuf-loader # webp thumbnails in GTK
     gnome-epub-thumbnailer # optional, epub covers
-    sddmTheme
     ntfs3g
 
   ];
