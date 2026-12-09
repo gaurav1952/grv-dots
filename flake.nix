@@ -46,10 +46,6 @@
     url = "github:noctalia-dev/luciole";
       };
 
-    # qylock = {
-    #   url = "github:Darkkal44/qylock";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
   };
 
   outputs =
@@ -71,7 +67,6 @@
           ./configuration.nix
           inputs.mangowm.nixosModules.mango
           playit-nixos-module.nixosModules.default
-          # qylock.nixosModules.default
         ];
       };
       # ---------------------------------
@@ -87,7 +82,6 @@
           ./home.nix
           inputs.vicinae.homeManagerModules.default
           inputs.mangowm.hmModules.mango
-          inputs.noctalia.homeModules.default
         ];
       };
 

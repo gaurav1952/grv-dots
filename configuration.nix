@@ -109,6 +109,7 @@
   # };
 
   services.flatpak.enable = true;
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -201,6 +202,7 @@
       } # KDE Connect
     ];
   };
+
   system.stateVersion = "26.05";
 
 }

@@ -12,7 +12,9 @@
     enable = true;
     enableFishIntegration = true;
   };
-  xdg.configFile."starship.toml".source = ../config/starship/starship.toml;
+  xdg.configFile."starship.toml".source = 
+    config.lib.file.mkOutOfStoreSymlink 
+    "${config.home.homeDirectory}/grv-dots/config/starship/starship.toml";
 
   programs.zoxide = {
     enable = true;

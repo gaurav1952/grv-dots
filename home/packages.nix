@@ -9,9 +9,7 @@
     zed-editor
     snapshot
     obs-studio
-    kdePackages.kdenlive
     brave
-    gimp
     mpv
     file-roller
     wl-clipboard
@@ -29,8 +27,6 @@
     zbar
     wf-recorder
     swayosd
-    figlet
-    gthumb
     vesktop
     gnome-calculator
     gnome-calendar
@@ -55,8 +51,9 @@
     jq
     tree
     curl
-    ghostty
     kitty
+    gthumb
+    gedit
     zoom-us
     quickshell
     ffmpeg
@@ -76,6 +73,9 @@
     tree-sitter
     gnutar
     rustup
+    localsend
+    mpvpaper
+    tauon
 
 
 
