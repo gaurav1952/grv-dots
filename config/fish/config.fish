@@ -75,4 +75,8 @@ if status is-interactive
     end
     bind \ct tmux_session
 
+
+    # no exiting or sending EOF 
+    bind \cd 'echo; echo "Use exit to quit"; commandline -f repaint'
+
 end

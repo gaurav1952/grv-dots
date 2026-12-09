@@ -120,9 +120,9 @@ format = "took [$duration](bold yellow) "
 # ─────────────────────────────────────────────
 
 [character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold yellow)"
+success_symbol = "[λ](bold green)"
+error_symbol = "[✗](bold red)"
+vimcmd_symbol = "[ν](bold yellow)"
 
 # ─────────────────────────────────────────────
 # PYTHON
