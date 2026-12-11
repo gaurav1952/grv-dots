@@ -180,6 +180,11 @@
   programs.xfconf.enable = true;
 
 
+  # fonts.packages = with pkgs; [
+  #   nerd-fonts.jetbrains-mono
+  # ];
+
+
 
   # programs.nix-ld.enable = true;
   # programs.nix-ld.libraries = with pkgs; [
