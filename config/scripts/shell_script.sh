@@ -3,8 +3,6 @@
 set -eou pipefail
 
 SCRIPTS_DIR="$HOME/grv-dots/config/scripts"
-ICON_THEME="Papirus-dark"
-DEFAULT_ICONS="utilities-termial"
 
 name=()
 
