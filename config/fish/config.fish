@@ -9,7 +9,7 @@ if status is-interactive
     #File_Path
     #------------------------------------
     # fish_add_path /usr/local/go/bin
-    fish_add_path ~/.local/share/bin
+    fish_add_path ~/.local/bin
 
     #------------------------------------
     #Aliases
@@ -20,6 +20,8 @@ if status is-interactive
     alias cd="z"
     alias v="nvim"
     alias gpp="g++"
+    alias ff="fastfetch"
+    alias ns="nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history"
     # alias cpy="wl-copy"
     # alias z="zellij"
 

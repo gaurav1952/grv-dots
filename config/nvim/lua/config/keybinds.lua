@@ -10,10 +10,13 @@ vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Move to lower split" })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Move to upper split" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Move to right split" })
 
-vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", {desc = "Clear search hightlight"})
+
+
+-- vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", {desc = "Clear search hightlight"})
+vim.keymap.set({"n", "x"}, "<C-s>", "<Cmd>:w<cr>")
 
 -- Clear hl in search
-vim.keymap.set("n", "<Esc><Esc>", "<cmd>:nohlsearch<CR", { desc = "Clear Search highlight"})
+vim.keymap.set("n", "<Esc><Esc>", "<cmd>:nohlsearch<CR>", { desc = "Clear Search highlight"})
 
 
 vim.keymap.set("n", "H", "<cmd>bprevious<cr>", { desc = "Previous tab" })
