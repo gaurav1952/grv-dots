@@ -8,5 +8,4 @@
   home.packages = with pkgs; [
       ( rofi.override { plugins = [ rofi-calc ];})
       libqalculate
-  ];  
-}
+  ];}

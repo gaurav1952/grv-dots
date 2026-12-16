@@ -1,7 +1,7 @@
 { config, ... }:
 
   let
-    browser = "brave";
+    browser = "brave-origin";
 
     iconDir = "${config.home.homeDirectory}/.icons";
 
@@ -21,6 +21,13 @@
       url = "https://web.whatsapp.com/";
       icon = "whatsapp";
       categories = ["Network" "InstantMessaging"];
+    };
+    keep = mkWebApp {
+      name = "Keep";
+      genericName = "Notes";
+      url = "https://keep.google.com";
+      icon = "keep";
+      categories = ["Utility" "X-Notes" "X-Tasks"];
     };
    };
 

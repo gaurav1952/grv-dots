@@ -172,12 +172,20 @@
   programs.mango = {
     enable = true;
   };
+
   programs.seahorse.enable = true;
+
+  programs.appimage = {
+      enable = true;
+      binfmt = true;
+  };
 
   programs.kdeconnect = {
     enable = true;
   };
   programs.xfconf.enable = true;
+
+  programs.steam.enable = true;
 
 
   # fonts.packages = with pkgs; [

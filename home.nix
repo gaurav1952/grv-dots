@@ -30,7 +30,7 @@
     ./home/vicinae.nix
     ./home/mango.nix
     ./home/noctalia.nix
-    ./home/webapp.nix
+    ./home/misc.nix
     ./home/rofi.nix
     ./home/scripts.nix
     ./home/niri.nix
@@ -41,6 +41,8 @@
   home.sessionVariables.NIXOS_OZONE_WL = "1";
 
   home.pointerCursor = {
+    enable = true;
+    
     name = "Bibata-Modern-Classic";
     package = pkgs.bibata-cursors;
     size = 24;
@@ -52,4 +54,10 @@
     cursor-theme = "Bibata-Modern-Classic";
     cursor-size = 24;
   };
+
+  home.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
+    pkgs.nerd-fonts.symbols-only   # fallback glyphs
+  ];
+  fonts.fontconfig.enable = true;
 }

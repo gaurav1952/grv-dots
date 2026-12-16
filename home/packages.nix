@@ -9,7 +9,7 @@
     zed-editor
     snapshot
     obs-studio
-    brave
+    brave-origin
     mpv
     file-roller
     wl-clipboard
@@ -46,6 +46,7 @@
     librewolf-bin
     gedit
     lazygit
+    dragon-drop
     fd
     fzf
     jq
@@ -68,7 +69,8 @@
     matugen
     wvkbd
     vscodium
-    dgop
+    dux-gop
+    dux-calendar
     ddcutil
     tree-sitter
     gnutar
