@@ -39,8 +39,21 @@ if status is-interactive
     alias d='sudo pacman -R'
     alias rns='sudo pacman -Rns'
 
+    #git 
+    alias g='git'
+    alias gs='git status'
+    alias gst='git status -sb'
+    alias ga='git add'
+    alias gc='git commit'
+    alias gcm='git commit -m'
+
+    alias gl='git log --oneline --graph --decorate'
+    alias glg='git log --graph --oneline --all --decorate'
+    alias gd='git diff'
+    alias gds='git diff --staged'
+
+
     #Post Morden Distro alias
-    #NixOS
     alias nixbuild='sudo nixos-rebuild build --flake ~/grv-dots#grv'
     # alias nixswitch='~/grv-dots/config/scripts/rebuild.sh'
     alias nixswitch='sudo nixos-rebuild switch --flake ~/grv-dots#grv'
