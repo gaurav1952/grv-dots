@@ -27,7 +27,7 @@
     ./home/direnv.nix
     ./home/fastfetch.nix
     ./home/git.nix
-    ./home/vicinae.nix
+    # ./home/vicinae.nix
     ./home/mango.nix
     ./home/noctalia.nix
     ./home/misc.nix

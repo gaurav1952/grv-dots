@@ -3,13 +3,13 @@
 
   nixConfig = {
     extra-substituters = [
-      "https://vicinae.cachix.org"
-      # "https://noctalia.cachix.org"
+      # "https://vicinae.cachix.org"
+      "https://noctalia.cachix.org"
       "https://playit-nixos-module.cachix.org"
     ];
     extra-trusted-public-keys = [
-      "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
-      # "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      # "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "playit-nixos-module.cachix.org-1:22hBXWXBbd/7o1cOnh+p0hpFUVk9lPdRLX3p5YSfRz4="
       ];
 
@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    vicinae.url = "github:vicinaehq/vicinae";
+    # vicinae.url = "github:vicinaehq/vicinae";
 
     playit-nixos-module.url = "github:pedorich-n/playit-nixos-module";
 
@@ -36,14 +36,14 @@
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia";
-    #   # inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
-    # };
-    #
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      # inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
+    };
+    
     luciole = {
-    url = "github:noctalia-dev/luciole";
-      };
+      url = "github:noctalia-dev/luciole";
+    };
 
   };
 
@@ -79,7 +79,7 @@
         extraSpecialArgs = { inherit inputs; };
         modules = [
           ./home.nix
-          inputs.vicinae.homeManagerModules.default
+          # inputs.vicinae.homeManagerModules.default
           inputs.mangowm.hmModules.mango
         ];
       };

@@ -15,13 +15,6 @@
   in
 {
    xdg.desktopEntries = {
-    whatsapp = mkWebApp {
-      name = "Whatsapp";
-      genericName = "Messeging";
-      url = "https://web.whatsapp.com/";
-      icon = "whatsapp";
-      categories = ["Network" "InstantMessaging"];
-    };
     keep = mkWebApp {
       name = "Keep";
       genericName = "Notes";

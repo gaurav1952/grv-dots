@@ -43,13 +43,34 @@
     LC_TELEPHONE = "en_IN";
     LC_TIME = "en_IN";
   };
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
-  };
 
-  nix.optimise.automatic = true;
+# Garbage collection
+    # nix.gc = {
+    #   automatic = true;
+    #   dates = "weekly";
+    #   options = "--delete-older-than 14d";
+    # };
+    #
+    nix.optimise.automatic = true;
+    #
+    # services.home-manager.autoExpire = {
+    #   enable = true;
+    #   frequency = "weekly";
+    #   timestamp = "-14 days";
+    #   store.cleanup = true;
+    # };
+    programs.nh = {
+        enable = true;
+        flake = "/home/g4ur4v/grv-dots";
+        clean = {
+            enable = true;
+            dates = "weekly";
+            extraArgs = "--keep 5 --keep-since 14d";
+          };
+      };
+
+
+
 
   boot.loader.systemd-boot.configurationLimit = 19;
 
@@ -150,14 +171,15 @@
     gcc
     ripgrep
     nwg-look
+    nwg-displays
     adw-gtk3
     appimage-run
     ffmpegthumbnailer # video thumbnails
     poppler-utils # PDF thumbnails
-    nautilus
     webp-pixbuf-loader # webp thumbnails in GTK
     gnome-epub-thumbnailer # optional, epub covers
     ntfs3g
+
 
   ];
 

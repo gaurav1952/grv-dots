@@ -24,6 +24,12 @@
     imagemagick
     yad
     libnotify
+    img2pdf           # convert to pdf
+    poppler-utils     # convert to pdf
+    pandoc            # convert to pdf
+    wkhtmltopdf       # convert to pdf
+    zenity
+    coreutils
     zbar
     wf-recorder
     swayosd
@@ -53,8 +59,9 @@
     tree
     curl
     kitty
-    gthumb
+    foot
     gedit
+    qimgv
     zoom-us
     quickshell
     ffmpeg
@@ -78,6 +85,8 @@
     localsend
     mpvpaper
     tauon
+    wtype
+    rofimoji
 
 
 
