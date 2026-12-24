@@ -1,73 +1,141 @@
+// Niri keybinds adapted from MangoWM keybinds.conf
+// DMS (Dux Shell) IPC replaces Noctalia IPC where applicable.
+// Actions with no direct Niri equivalent are noted in comments.
 
 binds {
+    // Reload Niri config
+    Mod+Shift+R repeat=false { spawn "niri" "msg" "action" "load-config-file"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    // Menu, terminals and apps
+    Mod+Return hotkey-overlay-title="Terminal: foot" { spawn "foot"; }
+    Mod+T hotkey-overlay-title="Terminal: kitty" { spawn "kitty"; }
+    Mod+Shift+Return { spawn "zen"; }
+    Mod+Space hotkey-overlay-title="Application launcher" { spawn "rofi" "-show" "drun"; }
+    Mod+D hotkey-overlay-title="Application launcher" { spawn "rofi" "-show" "drun"; }
+    Ctrl+Shift+Escape { spawn "foot" "-e" "btop" "--force-utf"; }
 
-    // Example media keys mapping using playerctl.
-    // This will work with any MPRIS-enabled media player.
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
-
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
-
-
-
-    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+Space hotkey-overlay-title="Run an Application: vicinae" { spawn "vicinae" "toggle"; }
-
-    Mod+O repeat=false { toggle-overview; }
-
+    // Exit and close
+    Mod+Shift+M { quit; }
     Alt+Shift+Q repeat=false { close-window; }
 
-    Mod+Left  { focus-column-left; }
-    Mod+Down  { focus-window-down; }
-    Mod+Up    { focus-window-up; }
-    Mod+Right { focus-column-right; }
-    // Move focus right, down, up, left
-    Mod+H hotkey-overlay-title="Focus column left" { focus-column-left; }
-    Mod+J hotkey-overlay-title="Focus window/workspace down" { focus-window-or-workspace-down; }
-    Mod+K hotkey-overlay-title="Focus window/workspace up" { focus-window-or-workspace-up; }
-    Mod+L hotkey-overlay-title="Focus column right"{ focus-column-right; }
+    // Focus windows
+    Mod+Tab { focus-window-or-workspace-down; }
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
 
-    Mod+X {
-        spawn-sh "noctalia msg panel-toggle session"
-    }
-    Mod+Shift+W {
-        spawn-sh "noctalia msg panel-toggle wallpaper"
-    }
-    Mod+Shift+V {
-        spawn-sh "vicinae vicinae://launch/clipboard/history"
-    }
-    Print {
-        spawn-sh "screenshot.sh"
-    }
+    // Move/swap windows
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
 
-    Mod+Shift+S {
-        spawn-sh "screenshot-area.sh"
-    }
-    
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    // Window state
+    Mod+I { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; } // Niri has no minimize; DMS scratchpad is the closest hide/restore workflow.
+    // Mod+Shift+G (Mango toggleglobal) has no direct Niri equivalent; left unbound.
+    Mod+Grave repeat=false { toggle-overview; }
+    Mod+F { toggle-window-floating; }
+    Mod+Shift+F { maximize-column; }
+    Mod+M { fullscreen-window; }
+    // Mango fake-fullscreen has no direct Niri equivalent.
+    Mod+Shift+I { spawn "dms" "ipc" "call" "scratchpad" "restore"; }
+    // Mango overlay has no direct Niri equivalent.
+    Alt+Z { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; }
 
-    Mod+E {spawn "nautilus";}
+    // Niri column sizing/layout (closest equivalents to Mango proportions)
+    Alt+E { set-column-width "100%"; }
+    Alt+X { switch-preset-column-width; }
 
-    Mod+period repeat=false {spawn "vicinae" "vicinae://launch/core/search-emojis";}
+    // Workspace navigation
+    Alt+H { focus-workspace-down; }
+    Alt+L { focus-workspace-up; }
+    Alt+Shift+H { move-column-to-workspace-down; }
+    Alt+Shift+L { move-column-to-workspace-up; }
+    Alt+A { focus-workspace-down; }
+    Alt+D { focus-workspace-up; }
 
-    Mod+slash {spawn-sh "~/.dotfiles/scripts/shell_script.sh";}
-    Mod+t{spawn "kitty";}
+    // Mango gestures do not have a direct keyboard-config equivalent in Niri.
+    // Niri's touchpad gestures are configured separately.
 
-    Alt+A { spawn "wtype" "-k" "Home" "-M" "shift" "-k" "End" "-m" "shift"; }
-    // Alternative commands that move across workspaces when reaching
-    // the first or last window in a column.
-    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
-    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+    // Audio
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
 
-  }
+    // Brightness
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    // Numbered workspaces
+    Alt+1 { focus-workspace 1; }
+    Alt+2 { focus-workspace 2; }
+    Alt+3 { focus-workspace 3; }
+    Alt+4 { focus-workspace 4; }
+    Alt+5 { focus-workspace 5; }
+    Alt+6 { focus-workspace 6; }
+    Alt+7 { focus-workspace 7; }
+    Alt+8 { focus-workspace 8; }
+    Alt+9 { focus-workspace 9; }
+
+    // Move focused column to numbered workspace
+    Alt+Shift+1 { move-column-to-workspace 1; }
+    Alt+Shift+2 { move-column-to-workspace 2; }
+    Alt+Shift+3 { move-column-to-workspace 3; }
+    Alt+Shift+4 { move-column-to-workspace 4; }
+    Alt+Shift+5 { move-column-to-workspace 5; }
+    Alt+Shift+6 { move-column-to-workspace 6; }
+    Alt+Shift+7 { move-column-to-workspace 7; }
+    Alt+Shift+8 { move-column-to-workspace 8; }
+    Alt+Shift+9 { move-column-to-workspace 9; }
+
+    // Monitor switching and moving windows between monitors
+    Alt+Shift+Left { focus-monitor-left; }
+    Alt+Shift+Right { focus-monitor-right; }
+    Mod+Alt+Left { move-column-to-monitor-left; }
+    Mod+Alt+Right { move-column-to-monitor-right; }
+
+    // Mango free-position move/resize has no exact Niri tiling equivalent.
+    // Ctrl+Shift+arrows approximates moving tiled windows between positions.
+    Ctrl+Shift+Up { move-window-up; }
+    Ctrl+Shift+Down { move-window-down; }
+    Ctrl+Shift+Left { move-column-left; }
+    Ctrl+Shift+Right { move-column-right; }
+
+    // Resize columns/windows
+    Mod+Ctrl+K { set-window-height "+10%"; }
+    Mod+Ctrl+J { set-window-height "-10%"; }
+    Mod+Ctrl+H { set-column-width "-10%"; }
+    Mod+Ctrl+L { set-column-width "+10%"; }
+
+    // Niri already supports Mod+left-click drag to move and Mod+right-click drag to resize.
+    // Avoid mouse binds here because they would override Niri's built-in gestures.
+
+    // Workspace scrolling
+    Mod+WheelScrollUp { focus-workspace-up; }
+    Mod+WheelScrollDown { focus-workspace-down; }
+
+    // Screenshots
+    Print { spawn-sh "screenshot.sh"; }
+    Mod+Shift+S { spawn-sh "screenshot-area.sh"; }
+
+    // Projects and dotfiles
+    Mod+Shift+P { spawn-sh "~/grv-dots/config/scripts/project.sh"; }
+
+    // Dux Shell IPC (replaces Noctalia IPC)
+    Mod+X { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Shift+W { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
+    Mod+Shift+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Comma { spawn "dms" "ipc" "call" "settings" "toggle"; }
+    Mod+N { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+
+    // Emoji picker, shell script and file manager
+    Mod+Period { spawn "rofimoji" "--files" "emojis" "math" "arrows" "currency" "symbols" "--action" "copy"; }
+    Mod+Slash { spawn-sh "~/grv-dots/config/scripts/shell_script.sh"; }
+    Mod+Shift+D { spawn-sh "qs -c dropgrid"; } // No DMS equivalent known; retained as original command.
+    Mod+E { spawn "luciole"; }
+}

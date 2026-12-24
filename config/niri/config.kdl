@@ -206,8 +206,8 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "vicinae" "server"
-spawn-at-startup "noctlia"
+// spawn-at-startup "vicinae" "server"
+// spawn-at-startup "noctlia"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // spawn-sh-at-startup "qs -c noctalia-shell --no-duplicate"
 spawn-at-startup "dms" "run"
@@ -249,8 +249,8 @@ window-rule {
     // This regular expression is intentionally made as specific as possible,
     // since this is the default config, and we want no false positives.
     // You can get away with just app-id="wezterm" if you want.
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
+    // match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    // default-column-width {}
 }
 
 // Open the Firefox picture-in-picture player as floating by default.

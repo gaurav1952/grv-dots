@@ -207,7 +207,6 @@
   };
   programs.xfconf.enable = true;
 
-  programs.steam.enable = true;
 
 
   # fonts.packages = with pkgs; [
